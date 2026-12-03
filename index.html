@@ -1,0 +1,54 @@
+<!doctype html>
+
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Steckbrief-Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-content">
+        <button
+          type="button"
+          id="menuToggle"
+          class="menu-toggle"
+          aria-label="Menü öffnen"
+          aria-expanded="false"
+          aria-controls="sideMenu"
+        >
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+        <h1 class="title">Steckbrief-Viewer</h1>
+      </div>
+    </header>
+
+    <aside id="sideMenu" class="side-menu" aria-hidden="true">
+      <div class="side-menu-header">
+        <span class="side-menu-title">Steckbrief auswählen</span>
+      </div>
+      <nav id="locationList" class="location-list" aria-label="Standorte"></nav>
+    </aside>
+
+    <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
+
+    <main>
+      <section class="viewer-container">
+        <iframe
+          id="pdfViewer"
+          src="about:blank"
+          title="PDF Dokumentenanzeige"
+        ></iframe>
+      </section>
+    </main>
+
+    <footer>&copy; 2026</footer>
+
+    <script src="locations.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
