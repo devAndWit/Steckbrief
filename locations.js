@@ -58,5 +58,5 @@ const locations = [
   {
     dateiname: "10015.pdf",
     text: "Ort O",
-  }
+  },
 ];

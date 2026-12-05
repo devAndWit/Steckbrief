@@ -11,11 +11,12 @@ const sideMenu = document.getElementById("sideMenu");
 const menuBackdrop = document.getElementById("menuBackdrop");
 const locationList = document.getElementById("locationList");
 const iframeElement = document.getElementById("pdfViewer");
+const selectedLocation = document.getElementById("selectedLocation");
 
 function openMenu() {
   document.body.classList.add("menu-open");
   menuToggle.setAttribute("aria-expanded", "true");
-  menuToggle.setAttribute("aria-label", "Menü schließen");
+  menuToggle.setAttribute("aria-label", "Standortmenü schließen");
   sideMenu.setAttribute("aria-hidden", "false");
   menuBackdrop.setAttribute("aria-hidden", "false");
 }
@@ -23,7 +24,7 @@ function openMenu() {
 function closeMenu() {
   document.body.classList.remove("menu-open");
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Menü öffnen");
+  menuToggle.setAttribute("aria-label", "Standortmenü öffnen");
   sideMenu.setAttribute("aria-hidden", "true");
   menuBackdrop.setAttribute("aria-hidden", "true");
 }
@@ -58,6 +59,7 @@ locations.forEach((dokument) => {
       .forEach((item) => item.classList.remove("is-active"));
 
     button.classList.add("is-active");
+    selectedLocation.textContent = dokument.text;
 
     iframeElement.src = button.dataset.pdf;
     iframeElement.style.display = "block";
