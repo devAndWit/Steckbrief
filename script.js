@@ -10,7 +10,7 @@ const menuToggle = document.getElementById("menuToggle");
 const sideMenu = document.getElementById("sideMenu");
 const menuBackdrop = document.getElementById("menuBackdrop");
 const locationList = document.getElementById("locationList");
-const iframeElement = document.getElementById("pdfViewer");
+const viewerContainer = document.getElementById("viewerContainer");
 const selectedLocation = document.getElementById("selectedLocation");
 
 function openMenu() {
@@ -19,12 +19,22 @@ function openMenu() {
   menuToggle.setAttribute("aria-label", "Standortmenü schließen");
   sideMenu.setAttribute("aria-hidden", "false");
   menuBackdrop.setAttribute("aria-hidden", "false");
+
+  const firstItem = locationList.querySelector(".location-item");
+  if (firstItem) {
+    firstItem.focus();
+  }
 }
 
 function closeMenu() {
   document.body.classList.remove("menu-open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Standortmenü öffnen");
+
+  if (sideMenu.contains(document.activeElement)) {
+    menuToggle.focus();
+  }
+
   sideMenu.setAttribute("aria-hidden", "true");
   menuBackdrop.setAttribute("aria-hidden", "true");
 }
@@ -35,6 +45,24 @@ function toggleMenu() {
   } else {
     openMenu();
   }
+}
+
+function resolvePdfUrl(relativePath) {
+  return new URL(relativePath, window.location.href).href;
+}
+
+function showPdf(relativePath) {
+  const pdfUrl = resolvePdfUrl(relativePath);
+
+  viewerContainer.innerHTML = "";
+
+  const embed = document.createElement("embed");
+  embed.className = "pdf-viewer";
+  embed.type = "application/pdf";
+  embed.src = pdfUrl;
+  embed.title = "PDF Dokumentenanzeige";
+
+  viewerContainer.appendChild(embed);
 }
 
 menuToggle.addEventListener("click", toggleMenu);
@@ -61,9 +89,7 @@ locations.forEach((dokument) => {
     button.classList.add("is-active");
     selectedLocation.textContent = dokument.text;
 
-    iframeElement.src = button.dataset.pdf;
-    iframeElement.style.display = "block";
-
+    showPdf(button.dataset.pdf);
     closeMenu();
   });
 
